@@ -15,6 +15,11 @@ $sk-muted: #626d7b !default;
 $sk-surface: #f4f6fa !default;
 $sk-border: #d5dce6 !default;
 $sk-radius: 12px !default;
+$sk-marker-yellow: #ffdf79 !default;
+$sk-marker-blue: #a7d8ff !default;
+$sk-marker-pink: #ffc1d8 !default;
+$sk-marker-green: #b7e4a8 !default;
+$sk-marker-start: 60% !default;
 
 /*-- scss:rules --*/
 .reveal {
@@ -24,6 +29,11 @@ $sk-radius: 12px !default;
   --sk-surface: #{$sk-surface};
   --sk-border: #{$sk-border};
   --sk-radius: #{$sk-radius};
+  --sk-marker-yellow: #{$sk-marker-yellow};
+  --sk-marker-blue: #{$sk-marker-blue};
+  --sk-marker-pink: #{$sk-marker-pink};
+  --sk-marker-green: #{$sk-marker-green};
+  --sk-marker-start: #{$sk-marker-start};
 
   .slides section { font-size: .9em; }
   .slides section > h1 {
@@ -44,6 +54,25 @@ $sk-radius: 12px !default;
   p, li { line-height: 1.35; }
   .column { box-sizing: border-box; min-width: 0; }
   .columns { align-items: flex-start; }
+
+  // Inline marker underline. Each color class also works independently.
+  .marker, .marker-yellow, .marker-blue, .marker-pink, .marker-green {
+    --sk-marker-color: var(--sk-marker-yellow);
+    background-image: linear-gradient(
+      transparent var(--sk-marker-start),
+      var(--sk-marker-color) var(--sk-marker-start)
+    );
+    background-repeat: no-repeat;
+    padding-inline: .06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    strong { color: inherit; }
+  }
+  .marker-blue { --sk-marker-color: var(--sk-marker-blue); }
+  .marker-pink { --sk-marker-color: var(--sk-marker-pink); }
+  .marker-green { --sk-marker-color: var(--sk-marker-green); }
 
   // Typography (also usable as slide classes).
   .compact { font-size: .85em; }
