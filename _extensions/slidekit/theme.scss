@@ -1,0 +1,131 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+$presentation-font-size-root: 40px;
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-font-weight: 700;
+$presentation-h1-font-size: 1.9em;
+$presentation-h2-font-size: 1.45em;
+$presentation-h3-font-size: 1.12em;
+$body-bg: #ffffff;
+$body-color: #222831;
+$link-color: #2f65b0;
+$sk-accent: #2f65b0 !default;
+$sk-emphasis: #b45309 !default;
+$sk-muted: #626d7b !default;
+$sk-surface: #f4f6fa !default;
+$sk-border: #d5dce6 !default;
+$sk-radius: 12px !default;
+
+/*-- scss:rules --*/
+.reveal {
+  --sk-accent: #{$sk-accent};
+  --sk-emphasis: #{$sk-emphasis};
+  --sk-muted: #{$sk-muted};
+  --sk-surface: #{$sk-surface};
+  --sk-border: #{$sk-border};
+  --sk-radius: #{$sk-radius};
+
+  .slides section { font-size: .9em; }
+  .slides section > h1 {
+    background: var(--sk-accent); color: white;
+    padding: .35em .5em; border-radius: var(--sk-radius);
+  }
+  .slides section > h2 {
+    color: var(--sk-accent); font-weight: 700;
+    border-bottom: 3px solid var(--sk-accent);
+    padding-bottom: .25em; margin-bottom: .65em;
+  }
+  h3 {
+    border-left: .25em solid var(--sk-accent);
+    padding-left: .45em; font-weight: 700;
+  }
+  strong { color: var(--sk-emphasis); font-weight: 700; }
+  a { text-decoration-thickness: .07em; }
+  p, li { line-height: 1.35; }
+  .column { box-sizing: border-box; min-width: 0; }
+  .columns { align-items: flex-start; }
+
+  // Typography (also usable as slide classes).
+  .compact { font-size: .85em; }
+  .small { font-size: .75em; }
+  .tiny { font-size: .65em; }
+  .large { font-size: 1.2em; }
+  .lead { font-size: 1.15em; line-height: 1.4; }
+  .muted { color: var(--sk-muted); }
+  .accent { color: var(--sk-accent); }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .no-emphasis strong { color: inherit; }
+  .no-wrap { white-space: nowrap; }
+
+  // Compatibility aliases from IndirectQuestion.
+  .box-basic, .box-important, .box-note, .box-big,
+  .sk-definition, .sk-theorem, .sk-proof, .sk-example, .sk-takeaway {
+    display: block; box-sizing: border-box; width: fit-content;
+    max-width: 100%; margin: .5em auto; padding: .55em 1.1em;
+    border-radius: var(--sk-radius);
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+  .box-basic { border: 2px solid var(--sk-accent); background: var(--sk-accent); color: white; text-align: center; font-weight: 600; }
+  .box-basic strong { color: inherit; }
+  .box-important { border: 2px solid var(--sk-border); background: var(--sk-surface); text-align: center; font-weight: 600; }
+  .box-note { border: 2px dashed var(--sk-muted); background: #fafafa; text-align: center; }
+  .box-big { width: 100%; border: 5px solid var(--sk-accent); background: var(--sk-surface); }
+  .sk-definition, .sk-theorem, .sk-proof, .sk-example, .sk-takeaway {
+    width: 100%; text-align: left; border-left: .2em solid var(--sk-accent);
+    background: var(--sk-surface);
+  }
+  .sk-proof { border-left-color: var(--sk-muted); background: transparent; }
+  .sk-example { border-left-color: #197568; }
+  .sk-takeaway { background: var(--sk-accent); color: white; font-weight: 600; }
+  .sk-takeaway strong { color: inherit; }
+  .sk-box-label { color: var(--sk-accent); font-weight: 700; display: block; margin-bottom: .25em; }
+
+  // Use Quarto native columns for standard layouts; grid is optional.
+  .sk-grid { display: grid; gap: .65em; align-items: start; }
+  .sk-grid.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sk-grid.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .sk-grid.wide-left { grid-template-columns: minmax(0,3fr) minmax(0,2fr); }
+  .sk-grid.wide-right { grid-template-columns: minmax(0,2fr) minmax(0,3fr); }
+  .sk-grid > * { min-width: 0; }
+  .spacer-s { height: 20px; }
+  .spacer-m { height: 50px; }
+  .spacer-l { height: 100px; }
+  .inline-icon { height: 1em; vertical-align: middle; }
+  .footer-note { font-size: .55em; color: var(--sk-muted); margin-top: 1em; }
+
+  // Tables and visual elements.
+  table { font-size: .9em; border-collapse: collapse; width: 100%; }
+  table th { color: var(--sk-accent); border-bottom: 2px solid var(--sk-accent); }
+  table td { border-bottom: 1px solid var(--sk-border); }
+  table th, table td { padding: .3em .45em; }
+  .sk-table-striped tbody tr:nth-child(even) { background: var(--sk-surface); }
+  .check-table table { table-layout: fixed; width: 100%; }
+  .check-table th, .check-table td { white-space: normal; overflow-wrap: anywhere; }
+  @each $i, $w in (1:22%, 2:24%, 3:50%, 4:4%) {
+    .check-table th:nth-child(#{$i}), .check-table td:nth-child(#{$i}) { width: $w; }
+  }
+  figure { margin: .4em auto; }
+  figcaption, .caption { color: var(--sk-muted); font-size: .72em; text-align: center; }
+  .sk-figure img { max-height: 570px; width: auto; object-fit: contain; }
+  .sk-math { font-size: 1.15em; text-align: center; }
+  .sk-math-compact { font-size: .82em; }
+  .sk-references { font-size: .72em; }
+  .sk-interactive { border: 1px solid var(--sk-border); border-radius: var(--sk-radius); padding: .5em; }
+  .sk-interactive iframe { border: 0; width: 100%; display: block; }
+  .sk-interactive input[type="range"] { accent-color: var(--sk-accent); }
+  .sk-interactive button { font: inherit; font-size: .8em; }
+
+  // Code typography; colors live in the original code-dark.scss.
+  div.sourceCode, .cell-code { font-size: 1.1em; }
+  .slides section div.sourceCode { margin: .25em 0; }
+  pre code { max-height: 570px; }
+
+  // Optional variants applied to individual slides via heading classes.
+  .slides section.sk-minimal > h2 { border-bottom: 0; color: var(--sk-accent); }
+  .slides section.sk-minimal h3 { border-left: 0; padding-left: 0; }
+  .slides section.sk-section > h2 { color: white; background: var(--sk-accent); border: 0; padding: .6em; border-radius: var(--sk-radius); }
+  .slides section.sk-full > h2 { margin-bottom: .3em; }
+}

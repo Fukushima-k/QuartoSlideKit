@@ -1,0 +1,100 @@
+/*-- scss:defaults --*/
+
+$code-block-bg: #000000;
+$code-block-border-color: #757ad8;
+$code-color: #4758ab;
+
+/*-- scss:rules --*/
+
+.reveal div.sourceCode,
+.reveal pre.sourceCode,
+.reveal pre code.sourceCode {
+  background-color: $code-block-bg;
+  color: #eaeaea;
+}
+
+.reveal div.sourceCode {
+  border-left: 0.18em solid $code-block-border-color;
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+.reveal div.sourceCode,
+.reveal div.sourceCode code,
+.reveal div.sourceCode code span {
+  color: #eaeaea;
+}
+
+/* Fukushima Original RStudio theme colors mapped to Quarto/Pandoc tokens. */
+:root {
+  --quarto-hl-normal-color: #eaeaea;
+  --quarto-hl-al-color: #f8f8f8;
+  --quarto-hl-an-color: #a6c6ff;
+  --quarto-hl-at-color: #bebf55;
+  --quarto-hl-bn-color: #cccccc;
+  --quarto-hl-bu-color: #aeb2f8;
+  --quarto-hl-ch-color: #afa472;
+  --quarto-hl-co-color: #a6c6ff;
+  --quarto-hl-cv-color: #a6c6ff;
+  --quarto-hl-cn-color: #de8e30;
+  --quarto-hl-cf-color: #757ad8;
+  --quarto-hl-dt-color: #4fb7c5;
+  --quarto-hl-dv-color: #cccccc;
+  --quarto-hl-do-color: #a6c6ff;
+  --quarto-hl-er-color: #f8f8f8;
+  --quarto-hl-ex-color: #aeb2f8;
+  --quarto-hl-fl-color: #cccccc;
+  --quarto-hl-fu-color: #aeb2f8;
+  --quarto-hl-im-color: #757ad8;
+  --quarto-hl-in-color: #a6c6ff;
+  --quarto-hl-kw-color: #757ad8;
+  --quarto-hl-op-color: #aaaaaa;
+  --quarto-hl-ot-color: #4fb7c5;
+  --quarto-hl-pp-color: #757ad8;
+  --quarto-hl-re-color: #e9c062;
+  --quarto-hl-sc-color: #aaaaaa;
+  --quarto-hl-ss-color: #66a968;
+  --quarto-hl-st-color: #66a968;
+  --quarto-hl-va-color: #bebf55;
+  --quarto-hl-vs-color: #66a968;
+  --quarto-hl-wa-color: #d2a8a1;
+}
+
+.reveal p code:not(.sourceCode),
+.reveal li code:not(.sourceCode),
+.reveal td code:not(.sourceCode),
+.reveal th code:not(.sourceCode) {
+  background-color: transparent;
+  color: #4758ab;
+}
+
+.reveal pre code span { color: #eaeaea; }
+.reveal pre code span.al { color: #f8f8f8; background-color: rgba(86, 45, 86, 0.75); font-weight: bold; }
+.reveal pre code span.an,
+.reveal pre code span.co,
+.reveal pre code span.cv,
+.reveal pre code span.do,
+.reveal pre code span.in { color: #a6c6ff; }
+.reveal pre code span.at,
+.reveal pre code span.va { color: #bebf55; }
+.reveal pre code span.bn,
+.reveal pre code span.dv,
+.reveal pre code span.fl { color: #cccccc; }
+.reveal pre code span.bu,
+.reveal pre code span.ex,
+.reveal pre code span.fu { color: #aeb2f8; }
+.reveal pre code span.ch { color: #afa472; }
+.reveal pre code span.cn { color: #de8e30; }
+.reveal pre code span.cf,
+.reveal pre code span.im,
+.reveal pre code span.kw,
+.reveal pre code span.pp { color: #757ad8; }
+.reveal pre code span.dt,
+.reveal pre code span.ot { color: #4fb7c5; }
+.reveal pre code span.op,
+.reveal pre code span.sc { color: #aaaaaa; }
+.reveal pre code span.re { color: #e9c062; }
+.reveal pre code span.ss,
+.reveal pre code span.st,
+.reveal pre code span.vs { color: #66a968; }
+.reveal pre code span.wa { color: #d2a8a1; }
