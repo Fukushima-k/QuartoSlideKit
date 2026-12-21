@@ -1,0 +1,33 @@
+---
+title: "Presentation title"
+subtitle: "Subtitle"
+author: "Your name"
+format: slidekit-revealjs
+lang: ja-JP
+---
+
+## 研究の背景
+
+- 研究の目的を記述します。
+- **重要な語句**を強調します。
+
+## 研究方法
+
+:::: {.columns}
+::: {.column width="50%"}
+### 方法
+
+サンプルと測定方法を説明します。
+:::
+::: {.column width="50%"}
+### 分析
+
+分析モデルと推定手順を説明します。
+:::
+::::
+
+## まとめ
+
+::: {.sk-takeaway}
+研究から得られた主要な結論を記述します。
+:::

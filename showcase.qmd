@@ -1,0 +1,185 @@
+---
+title: "Quarto Slide Kit"
+subtitle: "スタイルと機能のサンプル"
+format: slidekit-revealjs
+lang: ja-JP
+---
+
+## 基本スタイル
+
+### 見出しと本文
+
+通常のテキストと **強調テキスト**、[リンク](https://quarto.org/)。
+
+::: {.compact}
+compact（85%）：説明文を少し小さくします。
+:::
+::: {.small}
+small（75%）：補助的な情報を記述します。
+:::
+::: {.tiny}
+tiny（65%）：出典などに限定します。
+:::
+
+## 強調ボックス
+
+::: {.box-basic}
+基本メッセージ
+:::
+::: {.box-important}
+重要なポイント
+:::
+::: {.box-note}
+補足情報
+:::
+::: {.box-big}
+長めの説明を含むボックス。
+:::
+
+## 学術的な記述
+
+::: {.sk-definition}
+[定義]{.sk-box-label}
+
+確率変数 $X$ の期待値を $E[X]$ と表す。
+:::
+
+::: {.sk-theorem}
+[定理]{.sk-box-label}
+
+独立な確率変数 $X,Y$ に対して
+
+$$
+\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).
+$$
+:::
+
+## 2カラムと3カラム
+
+:::: {.columns}
+::: {.column width="55%"}
+### 方法A
+
+関連する説明を記述します。
+:::
+::: {.column width="45%"}
+### 方法B
+
+比較対象を記述します。
+:::
+::::
+
+:::: {.sk-grid .three}
+::: {.box-important}
+項目1
+:::
+::: {.box-important}
+項目2
+:::
+::: {.box-important}
+項目3
+:::
+::::
+
+## 数式とコード
+
+:::: {.columns}
+::: {.column width="52%"}
+項目反応理論の2パラメータモデル
+
+$$
+P(X=1\mid\theta)=
+\frac{1}{1+\exp[-a(\theta-b)]}
+$$
+
+:::
+::: {.column width="48%"}
+```r
+theta <- seq(-3, 3, .1)
+a <- 1
+b <- 0
+p <- plogis(a * (theta - b))
+plot(theta, p, type = "l")
+```
+:::
+::::
+
+## 表と注釈
+
+::: {.sk-table-striped}
+| 条件 | 標本サイズ | 平均 |
+|:---|---:|---:|
+| A | 50 | 12.3 |
+| B | 50 | 14.2 |
+| C | 50 | 15.1 |
+:::
+
+::: {.footer-note}
+数値は表示確認用の架空データです。
+:::
+
+## 段階的表示
+
+::: {.fragment}
+最初の説明
+:::
+
+::: {.fragment}
+次の説明
+:::
+
+::: {.fragment .fade-up}
+最後の説明
+:::
+
+## 操作できるスライド
+
+<div class="sk-interactive">
+<label for="sk-range">パラメータ a：<output id="sk-value">1.0</output></label>
+<input id="sk-range" type="range" min="0.1" max="3" step="0.1" value="1" style="width: 100%">
+<div style="height: 310px; display:flex; align-items:center; justify-content:center;">
+<canvas id="sk-plot" width="800" height="300" style="max-width:100%; max-height:100%" aria-label="項目特性曲線"></canvas>
+</div>
+</div>
+
+```{=html}
+<script>
+(() => {
+  const slider = document.getElementById('sk-range');
+  const output = document.getElementById('sk-value');
+  const canvas = document.getElementById('sk-plot');
+  if (!slider || !canvas) return;
+  const c = canvas.getContext('2d');
+  const draw = () => {
+    const a = Number(slider.value);
+    output.textContent = a.toFixed(1);
+    c.clearRect(0, 0, 800, 300);
+    c.strokeStyle = '#8a95a5'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(55, 20); c.lineTo(55, 260);
+    c.lineTo(775, 260); c.stroke();
+    c.font = '18px Arial'; c.fillStyle = '#222831';
+    c.fillText('1', 29, 26); c.fillText('0', 29, 265);
+    c.fillText('-3', 47, 285); c.fillText('0', 409, 285); c.fillText('3', 766, 285);
+    c.strokeStyle = '#2f65b0'; c.lineWidth = 5; c.beginPath();
+    for (let i = 0; i <= 720; i++) {
+      const t = -3 + 6 * i / 720;
+      const p = 1 / (1 + Math.exp(-a*t));
+      if (i === 0) c.moveTo(55+i, 260-240*p);
+      else c.lineTo(55+i, 260-240*p);
+    }
+    c.stroke();
+  };
+  slider.addEventListener('input', draw); draw();
+})();
+</script>
+```
+
+## ミニマルな見出し { .sk-minimal }
+
+装飾を抑えたいページに利用します。
+
+## まとめ
+
+::: {.sk-takeaway}
+既存のQuarto機能と共通テーマを組み合わせて利用できます。
+:::
