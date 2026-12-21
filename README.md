@@ -50,6 +50,7 @@ Quarto が PATH にない Mac でも、RStudio に付属する Quarto を直接�
 | --- | --- |
 | 文字サイズ | compact, small, tiny, large, lead |
 | 色・配置 | accent, muted, text-left, text-center, text-right, no-emphasis, no-wrap |
+| 下線マーカー | marker, marker-yellow, marker-blue, marker-pink, marker-green |
 | 基本ボックス | box-basic, box-important, box-note, box-big |
 | 学術ボックス | sk-definition, sk-theorem, sk-proof, sk-example, sk-takeaway, sk-box-label |
 | レイアウト | columns・column（Quarto標準）、sk-grid と two / three / wide-left / wide-right |
@@ -67,6 +68,30 @@ Quarto が PATH にない Mac でも、RStudio に付属する Quarto を直接�
 
 確率変数の期待値を $E[X]$ とする。
 :::
+```
+
+## 下線マーカー（v0.1.1）
+
+文字の下側を蛍光ペンで引いたように強調します。従来の `**強調**` は変わりません。
+
+```markdown
+[重要な概念]{.marker}
+[比較対象]{.marker-blue}
+[注意点]{.marker-pink}
+[結果]{.marker-green}
+[**太字とマーカー**]{.marker}
+```
+
+`.marker` と `.marker-yellow` は同じ黄色です。白などの明るい背景での使用を想定しています。
+マーカーの中で太字を使うと、テキスト色を変えずに太字になります。
+
+色と太さ（開始位置の割合）を `custom.css` で変更できます。
+
+```css
+.reveal {
+  --sk-marker-yellow: #ffe28a;
+  --sk-marker-start: 60%;
+}
 ```
 
 ## 個別の配色調整
@@ -93,7 +118,7 @@ format:
 インタラクティブ機能はブラウザで利用し、PDF では静止画になる。
 研究データ収集用の実験は別途検証する。
 
-現行 v0.1.0 は基本実装。用途別の独立テーマ、PDF の完全な最適化、
+現行 v0.1.1 は基本実装。用途別の独立テーマ、PDF の完全な最適化、
 外部実験の共通ライブラリ化は今後の拡張対象。
 研究データ・質問項目・既存授業資料は含まない。
 
